@@ -3,369 +3,488 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>تطبيق تصريف الأفعال - 3 إعدادي</title>
-    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
+    <title>المراجعة الذكية - الاجتماعيات</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-dark: #0f172a;
-            --card-bg: #1e293b;
-            --primary: #fbbf24; /* Gold */
-            --primary-hover: #f59e0b;
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --info: #3b82f6; /* Blue */
+            --primary: #58cc02;
+            --primary-shadow: #46a302;
+            --secondary: #1cb0f6;
+            --secondary-shadow: #1899d6;
+            --danger: #ff4b4b;
+            --danger-shadow: #ea2b2b;
+            --warning: #ffc800;
+            --bg-color: #f7f7f7;
+            --card-bg: #ffffff;
+            --text-main: #2b2b2b;
+            --text-light: #afafaf;
         }
 
         body {
-            background-color: var(--bg-dark);
-            color: var(--text-main);
             font-family: 'Tajawal', sans-serif;
+            background: linear-gradient(135deg, #e0f7fa 0%, #e8eaf6 100%);
+            color: var(--text-main);
             margin: 0;
-            padding: 20px;
-            line-height: 1.6;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
         }
 
-        .container {
-            max-width: 1000px;
-            margin: 0 auto;
+        .app-container {
+            background-color: var(--card-bg);
+            width: 100%;
+            max-width: 650px;
+            min-height: 550px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
         }
 
-        h1 {
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .progress-container {
+            flex-grow: 1;
+            background-color: #e5e5e5;
+            height: 16px;
+            border-radius: 10px;
+            margin: 0 20px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            background-color: var(--primary);
+            height: 100%;
+            width: 0%;
+            transition: width 0.4s ease;
+            border-radius: 10px;
+        }
+
+        .stats {
+            font-weight: 700;
+            color: var(--secondary);
+            font-size: 1.2rem;
+        }
+
+        .category-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 1rem;
+            margin-bottom: 15px;
+            color: white;
+        }
+
+        .badge-red { background-color: var(--danger); }
+        .badge-yellow { background-color: var(--warning); color: #333; }
+
+        .card {
+            background-color: #fff;
+            border: 2px solid #e5e5e5;
+            border-radius: 15px;
+            padding: 30px;
             text-align: center;
-            color: var(--primary);
-            font-size: 2.2em;
+            margin-bottom: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        /* تكبير خط المصطلحات والتعاريف كما طلبت */
+        .term-title {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: var(--secondary);
+            margin-bottom: 20px;
+        }
+
+        .term-def {
+            font-size: 1.8rem; /* تم تكبير الخط بشكل ملحوظ */
+            line-height: 1.7;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 18px 20px;
+            font-size: 1.4rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 5px 0 var(--primary-shadow);
+            transition: all 0.1s;
+            width: 100%;
+            font-family: inherit;
             margin-bottom: 10px;
         }
 
-        .subtitle {
-            text-align: center;
-            color: var(--text-muted);
-            margin-bottom: 30px;
+        .btn:active {
+            transform: translateY(5px);
+            box-shadow: 0 0 0 var(--primary-shadow);
         }
 
-        .tips-box {
-            background: rgba(59, 130, 246, 0.1);
-            border-right: 4px solid var(--info);
-            padding: 15px;
-            border-radius: 8px;
-            margin-bottom: 30px;
+        .btn-secondary {
+            background-color: var(--secondary);
+            box-shadow: 0 5px 0 var(--secondary-shadow);
         }
 
-        .tips-box h3 {
-            color: var(--info);
-            margin-top: 0;
+        .btn-secondary:active {
+            box-shadow: 0 0 0 var(--secondary-shadow);
         }
 
-        /* Verbs Menu */
-        .verbs-menu {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            justify-content: center;
-            margin-bottom: 30px;
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            margin-top: 20px;
         }
 
-        .btn-verb {
-            background-color: var(--card-bg);
+        .option-btn {
+            background-color: white;
+            border: 2px solid #e5e5e5;
             color: var(--text-main);
-            border: 2px solid #334155;
-            padding: 10px 20px;
-            border-radius: 8px;
-            font-size: 1.1em;
-            font-family: 'Segoe UI', sans-serif;
-            font-weight: bold;
-            cursor: pointer;
-            transition: 0.3s;
-        }
-
-        .btn-verb:hover {
-            border-color: var(--primary);
-        }
-
-        .btn-verb.active {
-            background-color: var(--primary);
-            color: #000;
-            border-color: var(--primary);
-        }
-
-        /* Table Container */
-        .table-container {
-            background: var(--card-bg);
+            padding: 18px;
             border-radius: 12px;
-            padding: 20px;
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
-            overflow-x: auto; /* For mobile phones */
+            font-size: 1.3rem; /* تكبير خط الخيارات في الامتحان */
+            font-weight: 700;
+            cursor: pointer;
+            text-align: right;
+            transition: all 0.2s;
+            font-family: inherit;
+            line-height: 1.5;
         }
 
-        .verb-title {
+        .option-btn:hover {
+            background-color: #f0f9ff;
+            border-color: var(--secondary);
+        }
+
+        .option-btn.correct {
+            background-color: #d7ffb8;
+            border-color: var(--primary);
+            color: var(--primary-shadow);
+        }
+
+        .option-btn.wrong {
+            background-color: #ffdfe0;
+            border-color: var(--danger);
+            color: var(--danger-shadow);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .feedback {
             text-align: center;
-            color: var(--primary);
-            font-size: 1.8em;
-            margin-top: 0;
-            font-family: 'Segoe UI', sans-serif;
-            letter-spacing: 2px;
-        }
-
-        .verb-meaning {
-            text-align: center;
-            color: var(--text-muted);
-            margin-bottom: 20px;
-            display: block;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            direction: ltr; /* French is LTR */
-            font-family: 'Segoe UI', Arial, sans-serif;
-            font-size: 1.05em;
-        }
-
-        th, td {
-            padding: 12px 15px;
-            text-align: left;
-            border: 1px solid #334155;
-        }
-
-        th {
-            background-color: rgba(251, 191, 36, 0.15);
-            color: var(--primary);
-            text-transform: uppercase;
-            font-size: 0.9em;
-        }
-
-        td:first-child {
             font-weight: bold;
-            color: var(--primary);
-            background-color: rgba(0,0,0,0.2);
-            width: 120px;
+            font-size: 1.5rem;
+            margin-top: 15px;
+            min-height: 35px;
         }
 
-        tr:hover td {
-            background-color: rgba(255,255,255,0.05);
+        .result-screen {
+            text-align: center;
+        }
+        
+        .result-score {
+            font-size: 4.5rem;
+            color: var(--primary);
+            font-weight: 800;
+            margin: 20px 0;
+        }
+        
+        .question-title {
+            font-size: 1.6rem;
+            color: #333;
+            margin-bottom: 20px;
+            line-height: 1.6;
+            font-weight: 800;
         }
     </style>
 </head>
 <body>
 
-<div class="container">
-    <h1>موسوعة تصريف الأفعال الشاملة</h1>
-    <div class="subtitle">10 أفعال | 5 أزمنة | جميع الضمائر (اللاصق ديال الامتحان)</div>
+    <div class="app-container">
+        <header id="app-header">
+            <span class="stats" id="counter-display">0/0</span>
+            <div class="progress-container">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+            <span class="stats">🔥</span>
+        </header>
 
-    <div class="tips-box">
-        <h3>💡 نصائح ذهبية قبل ما تحفظ:</h3>
-        <ul>
-            <li><strong>سر l'Imparfait:</strong> كولو كيسالي بـ <i>(ais, ais, ait, ions, iez, aient)</i> بلا استثناء!</li>
-            <li><strong>سر Le Conditionnel:</strong> كيشبه للمستقبل فالنطق، وكياخد النهايات ديال l'Imparfait!</li>
-            <li><strong>سر Subjonctif:</strong> ديما مسبوق بـ <i>Que</i> (بحال pour que)، والنهايات ديالو غالباً بحال الحاضر.</li>
-            <li><strong>الماضي البسيط:</strong> ركز بزاف على الضمائر (il / ils) حيت هما لي كيتحطو فالقصة (La Nouvelle).</li>
-        </ul>
+        <!-- قسم الحفظ (تعلم المصطلحات) -->
+        <div id="learning-section" class="card">
+            <div id="category-badge" class="category-badge badge-red">🔴 يجب حفظه</div>
+            <h2 id="term-title" class="term-title">المصطلح</h2>
+            <p id="term-def" class="term-def">شرح المصطلح غادي يبان هنا بخط كبير وواضح...</p>
+        </div>
+        <button id="btn-learned" class="btn hidden">حفظت هذا المصطلح 💪</button>
+
+        <!-- قسم الامتحان (الميني كويز أو الشامل) -->
+        <div id="quiz-section" class="card hidden">
+            <h3 id="question-text" class="question-title">السؤال غادي يبان هنا؟</h3>
+            <div id="options-container" class="options-grid">
+                <!-- الأجوبة غادي تولد هنا بالسكربت -->
+            </div>
+            <div id="feedback-msg" class="feedback"></div>
+        </div>
+        <button id="btn-next-question" class="btn hidden">السؤال التالي ➡️</button>
+
+        <!-- قسم النتيجة النهائية -->
+        <div id="result-section" class="card result-screen hidden">
+            <h2>النتيجة ديالك</h2>
+            <div class="result-score" id="final-score">20/20</div>
+            <p id="result-msg" style="font-size: 1.4rem; margin-bottom: 30px;">ممتاز! راك غادي مزيان للامتحان الجهوي.</p>
+            <button id="btn-restart" class="btn btn-secondary">إعادة الامتحان الشامل 🔄</button>
+        </div>
     </div>
 
-    <!-- Menu Buttons -->
-    <div class="verbs-menu" id="menu">
-        <!-- Buttons will be generated by JS -->
-    </div>
+    <script>
+        // المصطلحات المختارة والمفلترة للامتحان الجهوي (مؤكدة + للفهم)
+        const dictionary = [
+            // 🔴 مصطلحات مؤكدة جداً (يجب حفظها)
+            { term: "النازية", def: "نظام دكتاتوري ظهر بألمانيا بعد الحرب العالمية الأولى على يد هتلر سنة 1933", type: "red" },
+            { term: "المجال الحيوي", def: "سياسة توسعية نهجها هتلر للسيطرة على أراضي الدول المجاورة لتأمين حاجات ألمانيا", type: "red" },
+            { term: "الحركة الصهيونية", def: "حركة استعمارية ظهرت أواخر القرن 19م، نادت بإنشاء وطن قومي لليهود في فلسطين", type: "red" },
+            { term: "الانتداب", def: "نظام استعماري غير مباشر، تفرض فيه دولة قوية وصايتها على دولة ناشئة", type: "red" },
+            { term: "الظهير البربري", def: "مرسوم فرنسي (16 ماي 1930) يهدف للتفرقة بين العرب والأمازيغ في القضاء", type: "red" },
+            { term: "الحركة الوطنية", def: "تيار سياسي وشعبي ظهر سنة 1930 لمناهضة الاستعمار والمطالبة بالاستقلال", type: "red" },
+            { term: "المقاومة المسلحة", def: "رد فعل عنيف قاده زعماء القبائل المغربية ضد الاحتلال (1912 - 1934)", type: "red" },
+            { term: "استكمال الوحدة الترابية", def: "عملية استرجاع المغرب لمناطقه الجنوبية المستعمرة تدريجياً بعد الاستقلال", type: "red" },
+            { term: "قوة اقتصادية عظمى", def: "بلد يحتل مراتب متقدمة عالمياً في الفلاحة والصناعة والتجارة (مثل الولايات المتحدة)", type: "red" },
+            { term: "قوة تكنولوجية", def: "بلد يعتمد على الصناعات الدقيقة وعالية التكنولوجيا والذكاء الاصطناعي (مثل اليابان)", type: "red" },
+            { term: "النهج الجغرافي", def: "خطوات دراسة ظاهرة جغرافية: الوصف، التفسير، والتعميم", type: "red" },
+            { term: "التراث", def: "كل ما ورثته الأجيال الحالية عن السلف من إبداعات (مادية ولا مادية)", type: "red" },
+            { term: "البيئة", def: "المحيط الذي يعيش فيه الإنسان ويتكون من عناصر طبيعية وبشرية", type: "red" },
+            { term: "حوار الأديان", def: "لقاءات تواصلية بين ممثلي الديانات السماوية لنبذ العنف ونشر السلام", type: "red" },
+            { term: "التعايش السلمي", def: "قبول الآخر رغم الاختلاف في الدين أو العرق أو الثقافة", type: "red" },
+            { term: "البرنامج الإعلامي", def: "أداة اتصال تهدف إلى إيصال رسالة أو معلومة للجمهور", type: "red" },
 
-    <!-- Table Area -->
-    <div class="table-container">
-        <h2 class="verb-title" id="v-title">ÊTRE</h2>
-        <span class="verb-meaning" id="v-meaning">(يكون - فعل الكينونة)</span>
+            // 🟡 مصطلحات ثانوية (للفهم فقط في الوثائق)
+            { term: "زعماء المقاومة", def: "قادة كافحوا الاستعمار مسلّحاً (مثل الخطابي، الزياني، أوبسلام، والهيبة)", type: "yellow" },
+            { term: "الناتج الداخلي الإجمالي", def: "مجموع قيمة الإنتاج الاقتصادي من السلع والخدمات في بلد معين خلال سنة", type: "yellow" },
+            { term: "مؤشر التنمية البشرية", def: "مقياس لتطور معيشة السكان ببلد ما يعتمد على الدخل، التمدرس، والصحة", type: "yellow" },
+            { term: "أنواع الإعلام", def: "السمعي (إذاعة)، المرئي (تلفزة)، والمكتوب (صحف)", type: "yellow" }
+        ];
+
+        let currentIndex = 0; 
+        let termsLearnedSession = 0; 
         
-        <table id="conjugation-table">
-            <thead>
-                <tr>
-                    <th>Pronoms</th>
-                    <th>Présent (الحاضر)</th>
-                    <th>Imparfait (الماضي الناقص)</th>
-                    <th>Passé Simple (الماضي البسيط)</th>
-                    <th>Conditionnel (الشرط)</th>
-                    <th>Subjonctif (الشك/الهدف)</th>
-                </tr>
-            </thead>
-            <tbody id="table-body">
-                <!-- Data will be loaded here -->
-            </tbody>
-        </table>
-    </div>
-</div>
+        let quizPool = [];
+        let currentQuizIndex = 0;
+        let score = 0;
 
-<script>
-    // Database of the 10 verbs
-    const verbsData = {
-        "Être": {
-            meaning: "(يكون - فعل الكينونة)",
-            pronouns: ["Je / J'", "Tu", "Il / Elle", "Nous", "Vous", "Ils / Elles"],
-            subPronouns: ["que je", "que tu", "qu'il", "que nous", "que vous", "qu'ils"],
-            present: ["suis", "es", "est", "sommes", "êtes", "sont"],
-            imparfait: ["étais", "étais", "était", "étions", "étiez", "étaient"],
-            passeSimple: ["fus", "fus", "fut", "fûmes", "fûtes", "furent"],
-            conditionnel: ["serais", "serais", "serait", "serions", "seriez", "seraient"],
-            subjonctif: ["sois", "sois", "soit", "soyons", "soyez", "soient"]
-        },
-        "Avoir": {
-            meaning: "(يملك / عنده)",
-            pronouns: ["J'", "Tu", "Il / Elle", "Nous", "Vous", "Ils / Elles"],
-            subPronouns: ["que j'", "que tu", "qu'il", "que nous", "que vous", "qu'ils"],
-            present: ["ai", "as", "a", "avons", "avez", "ont"],
-            imparfait: ["avais", "avais", "avait", "avions", "aviez", "avaient"],
-            passeSimple: ["eus", "eus", "eut", "eûmes", "eûtes", "eurent"],
-            conditionnel: ["aurais", "aurais", "aurait", "aurions", "auriez", "auraient"],
-            subjonctif: ["aie", "aies", "ait", "ayons", "ayez", "aient"]
-        },
-        "Aller": {
-            meaning: "(يذهب)",
-            pronouns: ["Je", "Tu", "Il / Elle", "Nous", "Vous", "Ils / Elles"],
-            subPronouns: ["que j'", "que tu", "qu'il", "que nous", "que vous", "qu'ils"],
-            present: ["vais", "vas", "va", "allons", "allez", "vont"],
-            imparfait: ["allais", "allais", "allait", "allions", "alliez", "allaient"],
-            passeSimple: ["allai", "allas", "alla", "allâmes", "allâtes", "allèrent"],
-            conditionnel: ["irais", "irais", "irait", "irions", "iriez", "iraient"],
-            subjonctif: ["aille", "ailles", "aille", "allions", "alliez", "aillent"]
-        },
-        "Faire": {
-            meaning: "(يفعل / يقوم بـ)",
-            pronouns: ["Je", "Tu", "Il / Elle", "Nous", "Vous", "Ils / Elles"],
-            subPronouns: ["que je", "que tu", "qu'il", "que nous", "que vous", "qu'ils"],
-            present: ["fais", "fais", "fait", "faisons", "faites", "font"],
-            imparfait: ["faisais", "faisais", "faisait", "faisions", "faisiez", "faisaient"],
-            passeSimple: ["fis", "fis", "fit", "fîmes", "fîtes", "firent"],
-            conditionnel: ["ferais", "ferais", "ferait", "ferions", "feriez", "feraient"],
-            subjonctif: ["fasse", "fasses", "fasse", "fassions", "fassiez", "fassent"]
-        },
-        "Pouvoir": {
-            meaning: "(يستطيع)",
-            pronouns: ["Je", "Tu", "Il / Elle", "Nous", "Vous", "Ils / Elles"],
-            subPronouns: ["que je", "que tu", "qu'il", "que nous", "que vous", "qu'ils"],
-            present: ["peux", "peux", "peut", "pouvons", "pouvez", "peuvent"],
-            imparfait: ["pouvais", "pouvais", "pouvait", "pouvions", "pouviez", "pouvaient"],
-            passeSimple: ["pus", "pus", "put", "pûmes", "pûtes", "purent"],
-            conditionnel: ["pourrais", "pourrais", "pourrait", "pourrions", "pourriez", "pourraient"],
-            subjonctif: ["puisse", "puisses", "puisse", "puissions", "puissiez", "puissent"]
-        },
-        "Vouloir": {
-            meaning: "(يريد)",
-            pronouns: ["Je", "Tu", "Il / Elle", "Nous", "Vous", "Ils / Elles"],
-            subPronouns: ["que je", "que tu", "qu'il", "que nous", "que vous", "qu'ils"],
-            present: ["veux", "veux", "veut", "voulons", "voulez", "veulent"],
-            imparfait: ["voulais", "voulais", "voulait", "voulions", "vouliez", "voulaient"],
-            passeSimple: ["voulus", "voulus", "voulut", "voulûmes", "voulûtes", "voulurent"],
-            conditionnel: ["voudrais", "voudrais", "voudrait", "voudrions", "voudriez", "voudraient"],
-            subjonctif: ["veuille", "veuilles", "veuille", "voulions", "vouliez", "veuillent"]
-        },
-        "Prendre": {
-            meaning: "(يأخذ)",
-            pronouns: ["Je", "Tu", "Il / Elle", "Nous", "Vous", "Ils / Elles"],
-            subPronouns: ["que je", "que tu", "qu'il", "que nous", "que vous", "qu'ils"],
-            present: ["prends", "prends", "prend", "prenons", "prenez", "prennent"],
-            imparfait: ["prenais", "prenais", "prenait", "prenions", "preniez", "prenaient"],
-            passeSimple: ["pris", "pris", "prit", "prîmes", "prîtes", "prirent"],
-            conditionnel: ["prendrais", "prendrais", "prendrait", "prendrions", "prendriez", "prendraient"],
-            subjonctif: ["prenne", "prennes", "prenne", "prenions", "preniez", "prennent"]
-        },
-        "Dire": {
-            meaning: "(يقول)",
-            pronouns: ["Je", "Tu", "Il / Elle", "Nous", "Vous", "Ils / Elles"],
-            subPronouns: ["que je", "que tu", "qu'il", "que nous", "que vous", "qu'ils"],
-            present: ["dis", "dis", "dit", "disons", "dites", "disent"],
-            imparfait: ["disais", "disais", "disait", "disions", "disiez", "disaient"],
-            passeSimple: ["dis", "dis", "dit", "dîmes", "dîtes", "dirent"],
-            conditionnel: ["dirais", "dirais", "dirait", "dirions", "diriez", "diraient"],
-            subjonctif: ["dise", "dises", "dise", "disions", "disiez", "disent"]
-        },
-        "Venir": {
-            meaning: "(يأتي)",
-            pronouns: ["Je", "Tu", "Il / Elle", "Nous", "Vous", "Ils / Elles"],
-            subPronouns: ["que je", "que tu", "qu'il", "que nous", "que vous", "qu'ils"],
-            present: ["viens", "viens", "vient", "venons", "venez", "viennent"],
-            imparfait: ["venais", "venais", "venait", "venions", "veniez", "venaient"],
-            passeSimple: ["vins", "vins", "vint", "vînmes", "vîntes", "vinrent"],
-            conditionnel: ["viendrais", "viendrais", "viendrait", "viendrions", "viendriez", "viendraient"],
-            subjonctif: ["vienne", "viennes", "vienne", "venions", "veniez", "viennent"]
-        },
-        "Savoir": {
-            meaning: "(يعرف)",
-            pronouns: ["Je", "Tu", "Il / Elle", "Nous", "Vous", "Ils / Elles"],
-            subPronouns: ["que je", "que tu", "qu'il", "que nous", "que vous", "qu'ils"],
-            present: ["sais", "sais", "sait", "savons", "savez", "savent"],
-            imparfait: ["savais", "savais", "savait", "savions", "saviez", "savaient"],
-            passeSimple: ["sus", "sus", "sut", "sûmes", "sûtes", "surent"],
-            conditionnel: ["saurais", "saurais", "saurait", "saurions", "sauriez", "sauraient"],
-            subjonctif: ["sache", "saches", "sache", "sachions", "sachiez", "sachent"]
+        const learningSection = document.getElementById('learning-section');
+        const quizSection = document.getElementById('quiz-section');
+        const resultSection = document.getElementById('result-section');
+        const btnLearned = document.getElementById('btn-learned');
+        const btnNextQuestion = document.getElementById('btn-next-question');
+        const progressBar = document.getElementById('progress-bar');
+        const counterDisplay = document.getElementById('counter-display');
+        const badge = document.getElementById('category-badge');
+
+        function shuffleArray(array) {
+            return array.sort(() => Math.random() - 0.5);
         }
-    };
 
-    const menu = document.getElementById("menu");
-    const tableBody = document.getElementById("table-body");
-    const vTitle = document.getElementById("v-title");
-    const vMeaning = document.getElementById("v-meaning");
+        // --- نظام الحفظ ---
+        function showLearningCard() {
+            if(currentIndex >= dictionary.length) {
+                startFinalExam(); // فاش يكمل كلشي يدوز للامتحان الشامل
+                return;
+            }
 
-    // Initialize buttons
-    let firstVerb = true;
-    for (let verb in verbsData) {
-        let btn = document.createElement("button");
-        btn.className = "btn-verb" + (firstVerb ? " active" : "");
-        btn.innerText = verb;
-        btn.onclick = function() {
-            // Remove active class from all
-            document.querySelectorAll(".btn-verb").forEach(b => b.classList.remove("active"));
-            // Add active class to clicked
-            btn.classList.add("active");
-            // Load verb data
-            loadVerb(verb);
-        };
-        menu.appendChild(btn);
-        firstVerb = false;
-    }
+            // فحص واش وصلنا لـ 5 مصطلحات باش نديرو ميني كويز خفيف
+            if (termsLearnedSession >= 5) {
+                termsLearnedSession = 0;
+                startMiniQuiz();
+                return;
+            }
 
-    // Function to load verb into table
-    function loadVerb(verbName) {
-        const v = verbsData[verbName];
-        vTitle.innerText = verbName.toUpperCase();
-        vMeaning.innerText = v.meaning;
-        
-        tableBody.innerHTML = ""; // Clear existing rows
+            learningSection.classList.remove('hidden');
+            btnLearned.classList.remove('hidden');
+            quizSection.classList.add('hidden');
+            btnNextQuestion.classList.add('hidden');
+            resultSection.classList.add('hidden');
 
-        for (let i = 0; i < 6; i++) {
-            let row = document.createElement("tr");
+            const term = dictionary[currentIndex];
             
-            // Pronoun cell
-            let tdPronoun = document.createElement("td");
-            tdPronoun.innerText = v.pronouns[i];
-            row.appendChild(tdPronoun);
+            // تحديث الشارة (Badge)
+            if(term.type === 'red') {
+                badge.className = 'category-badge badge-red';
+                badge.innerText = '🔴 مصطلح مؤكد (احفظه جيداً)';
+            } else {
+                badge.className = 'category-badge badge-yellow';
+                badge.innerText = '🟡 مصطلح ثانوي (للفهم فقط)';
+            }
 
-            // Present
-            let tdPresent = document.createElement("td");
-            tdPresent.innerHTML = `<span style="color:#94a3b8; font-size:0.8em; margin-right:5px;">${v.pronouns[i].split(" ")[0]}</span>${v.present[i]}`;
-            row.appendChild(tdPresent);
+            document.getElementById('term-title').innerText = term.term;
+            document.getElementById('term-def').innerText = term.def;
 
-            // Imparfait
-            let tdImparfait = document.createElement("td");
-            tdImparfait.innerHTML = `<span style="color:#94a3b8; font-size:0.8em; margin-right:5px;">${v.pronouns[i].split(" ")[0]}</span>${v.imparfait[i]}`;
-            row.appendChild(tdImparfait);
-
-            // Passé Simple
-            let tdPS = document.createElement("td");
-            tdPS.innerHTML = `<span style="color:#fbbf24; font-size:0.8em; margin-right:5px;">${v.pronouns[i].split(" ")[0]}</span>${v.passeSimple[i]}`;
-            row.appendChild(tdPS);
-
-            // Conditionnel
-            let tdCond = document.createElement("td");
-            tdCond.innerHTML = `<span style="color:#94a3b8; font-size:0.8em; margin-right:5px;">${v.pronouns[i].split(" ")[0]}</span>${v.conditionnel[i]}`;
-            row.appendChild(tdCond);
-
-            // Subjonctif (Add 'que' before)
-            let tdSubj = document.createElement("td");
-            tdSubj.innerHTML = `<span style="color:#10b981; font-size:0.8em; margin-right:5px;">${v.subPronouns[i]}</span>${v.subjonctif[i]}`;
-            row.appendChild(tdSubj);
-
-            tableBody.appendChild(row);
+            updateProgress(currentIndex, dictionary.length);
         }
-    }
 
-    // Load first verb on start
-    loadVerb("Être");
-</script>
+        btnLearned.addEventListener('click', () => {
+            currentIndex++;
+            termsLearnedSession++;
+            showLearningCard();
+        });
 
+        // --- توليد أسئلة الامتحان ---
+        function generateQuestions() {
+            let questions = [];
+            dictionary.forEach(item => {
+                // السؤال: أعطاك التعريف وبغا المصطلح
+                let options2 = [item.term];
+                let distractors2 = shuffleArray(dictionary.filter(x => x.term !== item.term)).slice(0, 3);
+                distractors2.forEach(d => options2.push(d.term));
+
+                questions.push({
+                    question: `"${item.def}"\n\n ما هو المصطلح الذي يعبر عن هذا التعريف؟`,
+                    options: shuffleArray(options2),
+                    answer: item.term
+                });
+                
+                // السؤال: أعطاك المصطلح وبغا التعريف
+                let options = [item.def];
+                let distractors = shuffleArray(dictionary.filter(x => x.term !== item.term)).slice(0, 3);
+                distractors.forEach(d => options.push(d.def));
+                
+                questions.push({
+                    question: `ما هو الشرح الصحيح لمصطلح "${item.term}"؟`,
+                    options: shuffleArray(options),
+                    answer: item.def
+                });
+            });
+            return shuffleArray(questions);
+        }
+
+        function startMiniQuiz() {
+            let allQuestions = generateQuestions();
+            quizPool = allQuestions.slice(0, 3); // 3 أسئلة خفيفة بعد كل 5 مصطلحات
+            currentQuizIndex = 0;
+            score = 0; // سكور ميني كويز لا يهم كثيرا
+            showQuestion();
+        }
+
+        function startFinalExam() {
+            let allQuestions = generateQuestions();
+            quizPool = allQuestions.slice(0, 15); // 15 سؤال شامل في النهاية
+            currentQuizIndex = 0;
+            score = 0;
+            showQuestion();
+        }
+
+        function showQuestion() {
+            learningSection.classList.add('hidden');
+            btnLearned.classList.add('hidden');
+            resultSection.classList.add('hidden');
+            
+            quizSection.classList.remove('hidden');
+            btnNextQuestion.classList.add('hidden');
+            
+            document.getElementById('feedback-msg').innerText = "";
+
+            updateProgress(currentQuizIndex, quizPool.length);
+
+            const q = quizPool[currentQuizIndex];
+            document.getElementById('question-text').innerText = q.question;
+            
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = ''; 
+
+            q.options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.innerText = opt;
+                btn.onclick = () => checkAnswer(btn, opt, q.answer);
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(selectedBtn, selectedText, correctText) {
+            const allBtns = document.querySelectorAll('.option-btn');
+            allBtns.forEach(btn => btn.style.pointerEvents = 'none');
+
+            const feedbackMsg = document.getElementById('feedback-msg');
+
+            if (selectedText === correctText) {
+                selectedBtn.classList.add('correct');
+                feedbackMsg.innerText = "✅ جواب صحيح! بطل!";
+                feedbackMsg.style.color = "var(--primary)";
+                score++;
+            } else {
+                selectedBtn.classList.add('wrong');
+                feedbackMsg.innerText = "❌ جواب خاطئ!";
+                feedbackMsg.style.color = "var(--danger)";
+                allBtns.forEach(btn => {
+                    if(btn.innerText === correctText) btn.classList.add('correct');
+                });
+            }
+
+            btnNextQuestion.classList.remove('hidden');
+        }
+
+        btnNextQuestion.addEventListener('click', () => {
+            currentQuizIndex++;
+            if (currentQuizIndex < quizPool.length) {
+                showQuestion();
+            } else {
+                // إذا كنا في ميني كويز نرجع للحفظ، إذا كنا في الشامل نعرض النتيجة
+                if(currentIndex < dictionary.length) {
+                    showLearningCard();
+                } else {
+                    showResults();
+                }
+            }
+        });
+
+        function showResults() {
+            quizSection.classList.add('hidden');
+            btnNextQuestion.classList.add('hidden');
+            resultSection.classList.remove('hidden');
+
+            document.getElementById('final-score').innerText = `${score}/${quizPool.length}`;
+            
+            const msg = document.getElementById('result-msg');
+            let percentage = score / quizPool.length;
+            if (percentage >= 0.8) {
+                msg.innerText = "ممتاز! راك واجد ومستعد للامتحان الجهوي 🔥";
+            } else if (percentage >= 0.5) {
+                msg.innerText = "مزيان، ولكن حاول تزيد تركز فالمصطلحات لي غلطتي فيهم 👍";
+            } else {
+                msg.innerText = "عاود راجع من جديد، راك غادي تجيبها مزيان إن شاء الله 💪";
+            }
+        }
+
+        document.getElementById('btn-restart').addEventListener('click', startFinalExam);
+        
+        function updateProgress(current, total) {
+            let percentage = (current / total) * 100;
+            progressBar.style.width = percentage + '%';
+            counterDisplay.innerText = `${current}/${total}`;
+        }
+
+        // بدأ التطبيق مع ترتيب مفلتر (تقديم المهم أولا)
+        showLearningCard();
+
+    </script>
 </body>
 </html>
